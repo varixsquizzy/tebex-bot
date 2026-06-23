@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VarixCode – Premium FiveM Scripts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-bracket">[</span>Varix<span class="logo-accent">Code</span><span class="logo-bracket">]</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#scripts">Scripts</a></li>
+        <li><a href="#about">Über uns</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="https://store.varixcode.com" target="_blank" class="btn btn-nav">Shop öffnen</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <ul>
+        <li><a href="#features" class="mobile-link">Features</a></li>
+        <li><a href="#scripts" class="mobile-link">Scripts</a></li>
+        <li><a href="#about" class="mobile-link">Über uns</a></li>
+        <li><a href="#faq" class="mobile-link">FAQ</a></li>
+        <li><a href="https://store.varixcode.com" target="_blank" class="btn btn-primary mobile-cta">Shop öffnen</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-bg">
+      <div class="grid-overlay"></div>
+      <div class="glow glow-1"></div>
+      <div class="glow glow-2"></div>
+      <div class="glow glow-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Premium FiveM Scripts
+      </div>
+      <h1 class="hero-title">
+        Dein Server.<br />
+        <span class="gradient-text">Dein Code.</span><br />
+        Dein Erfolg.
+      </h1>
+      <p class="hero-subtitle">
+        Hochwertige FiveM Scripts, die deinen Server auf das nächste Level heben.
+        Performance-optimiert, einfach installierbar und vollständig konfigurierbar.
+      </p>
+      <div class="hero-actions">
+        <a href="https://store.varixcode.com" target="_blank" class="btn btn-primary btn-large">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          Zum Shop
+        </a>
+        <a href="#scripts" class="btn btn-ghost btn-large">
+          Scripts ansehen
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">50+</span>
+          <span class="stat-label">Scripts</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">1.000+</span>
+          <span class="stat-label">Zufriedene Kunden</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Support</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="code-window">
+        <div class="window-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="window-title">varix_script.lua</span>
+        </div>
+        <pre class="code-content"><code><span class="c-comment">-- VarixCode Premium Script</span>
+<span class="c-keyword">local</span> <span class="c-var">Config</span> <span class="c-op">=</span> <span class="c-punct">{}</span>
+
+<span class="c-var">Config</span><span class="c-punct">.</span><span class="c-prop">Enabled</span>   <span class="c-op">=</span> <span class="c-bool">true</span>
+<span class="c-var">Config</span><span class="c-punct">.</span><span class="c-prop">Framework</span> <span class="c-op">=</span> <span class="c-str">"ESX"</span>  <span class="c-comment">-- ESX | QBCore</span>
+<span class="c-var">Config</span><span class="c-punct">.</span><span class="c-prop">Locale</span>    <span class="c-op">=</span> <span class="c-str">"de"</span>
+
+<span class="c-keyword">RegisterNetEvent</span><span class="c-punct">(</span><span class="c-str">"varix:init"</span><span class="c-punct">)</span>
+<span class="c-keyword">AddEventHandler</span><span class="c-punct">(</span><span class="c-str">"varix:init"</span><span class="c-punct">,</span> <span class="c-keyword">function</span><span class="c-punct">()</span>
+  <span class="c-keyword">if</span> <span class="c-var">Config</span><span class="c-punct">.</span><span class="c-prop">Enabled</span> <span class="c-keyword">then</span>
+    <span class="c-fn">TriggerEvent</span><span class="c-punct">(</span><span class="c-str">"varix:ready"</span><span class="c-punct">)</span>
+  <span class="c-keyword">end</span>
+<span class="c-keyword">end</span><span class="c-punct">)</span>
+
+<span class="c-comment">-- Low Resmon | Optimiert</span>
+<span class="c-fn">print</span><span class="c-punct">(</span><span class="c-str">"VarixCode geladen ✓"</span><span class="c-punct">)</span></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Warum VarixCode?</span>
+        <h2 class="section-title">Qualität, die überzeugt</h2>
+        <p class="section-sub">Unsere Scripts sind mit einem Fokus auf Performance, Stabilität und einfache Nutzung entwickelt.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3>Low Resmon</h3>
+          <p>Maximal optimierter Code für minimale Serverauslastung. Kein FPS-Drop, kein Lag.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3>Voll konfigurierbar</h3>
+          <p>Jedes Script kommt mit einer übersichtlichen Config-Datei, die einfach angepasst werden kann.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3>ESX & QBCore</h3>
+          <p>Vollständige Unterstützung für alle gängigen Frameworks. Einfach einstellen, fertig.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Unser Team steht dir jederzeit über Discord zur Verfügung. Kein Problem bleibt ungelöst.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          </div>
+          <h3>Sofort-Download</h3>
+          <p>Nach dem Kauf erhältst du sofortigen Zugang. Kein Warten, direkte Installation möglich.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </div>
+          <h3>Regelmäßige Updates</h3>
+          <p>Alle Scripts werden aktiv gepflegt und bei FiveM-Updates sofort angepasst.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCRIPTS -->
+  <section class="scripts" id="scripts">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Unser Sortiment</span>
+        <h2 class="section-title">Beliebte Scripts</h2>
+        <p class="section-sub">Entdecke unsere meistgekauften Scripts – oder stöbere im vollständigen Shop.</p>
+      </div>
+      <div class="scripts-grid">
+
+        <div class="script-card">
+          <div class="script-badge">Bestseller</div>
+          <div class="script-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+          <h3>Job System</h3>
+          <p>Vollständiges Jobsystem mit Lohnabrechnung, Dienstplan und Beförderungen.</p>
+          <div class="script-tags">
+            <span class="tag">ESX</span>
+            <span class="tag">QBCore</span>
+            <span class="tag">SQL</span>
+          </div>
+          <a href="https://store.varixcode.com" target="_blank" class="btn btn-card">Kaufen <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+        </div>
+
+        <div class="script-card">
+          <div class="script-badge new">Neu</div>
+          <div class="script-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <h3>Housing System</h3>
+          <p>Kaufe, verkaufe und gestalte Immobilien. Mit Türschlössern, Garage und Inventar.</p>
+          <div class="script-tags">
+            <span class="tag">ESX</span>
+            <span class="tag">QBCore</span>
+            <span class="tag">NUI</span>
+          </div>
+          <a href="https://store.varixcode.com" target="_blank" class="btn btn-card">Kaufen <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 7-7m7-7H3"/></svg></a>
+        </div>
+
+        <div class="script-card">
+          <div class="script-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          </div>
+          <h3>Economy System</h3>
+          <p>Realistisches Wirtschaftssystem mit Marktpreisen, Steuern und Bankkonten.</p>
+          <div class="script-tags">
+            <span class="tag">ESX</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">NUI</span>
+          </div>
+          <a href="https://store.varixcode.com" target="_blank" class="btn btn-card">Kaufen <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+        </div>
+
+        <div class="script-card">
+          <div class="script-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          </div>
+          <h3>Gangsystem</h3>
+          <p>Kompetitives Gangterrain-System mit Gebietsübernahmen, Rang und Kasse.</p>
+          <div class="script-tags">
+            <span class="tag">QBCore</span>
+            <span class="tag">SQL</span>
+            <span class="tag">NUI</span>
+          </div>
+          <a href="https://store.varixcode.com" target="_blank" class="btn btn-card">Kaufen <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+        </div>
+
+        <div class="script-card">
+          <div class="script-badge">Beliebt</div>
+          <div class="script-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </div>
+          <h3>Shop System</h3>
+          <p>Flexibles Shop-Script für Waffen, Kleidung und Items. Einfach erweiterbar.</p>
+          <div class="script-tags">
+            <span class="tag">ESX</span>
+            <span class="tag">QBCore</span>
+            <span class="tag">NUI</span>
+          </div>
+          <a href="https://store.varixcode.com" target="_blank" class="btn btn-card">Kaufen <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg></a>
+        </div>
+
+        <div class="script-card script-card-cta">
+          <div class="script-icon-wrap icon-store">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM14 11a1 1 0 011 1v1h1a1 1 0 110 2h-1v1a1 1 0 11-2 0v-1h-1a1 1 0 110-2h1v-1a1 1 0 011-1z"/></svg>
+          </div>
+          <h3>+50 weitere Scripts</h3>
+          <p>Entdecke unser gesamtes Sortiment im Shop und finde das perfekte Script für deinen Server.</p>
+          <a href="https://store.varixcode.com" target="_blank" class="btn btn-primary">Alle Scripts ansehen</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-glow"></div>
+    <div class="container cta-inner">
+      <div class="cta-text">
+        <h2>Bereit, deinen Server zu verbessern?</h2>
+        <p>Schau dir jetzt alle verfügbaren Scripts in unserem Shop an und bring deinen FiveM-Server auf das nächste Level.</p>
+      </div>
+      <a href="https://store.varixcode.com" target="_blank" class="btn btn-primary btn-large btn-glow">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        Jetzt zum Shop
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-content">
+        <span class="section-tag">Über uns</span>
+        <h2 class="section-title">Wir sind VarixCode</h2>
+        <p>VarixCode ist dein zuverlässiger Partner für premium FiveM Scripts. Wir entwickeln leidenschaftlich Scripts, die deinem Roleplay-Server das gewisse Extra geben – von einfachen Quality-of-Life-Tools bis hin zu komplexen Systemen.</p>
+        <p>Unser Team besteht aus erfahrenen FiveM-Entwicklern, die selbst aktive Server-Betreiber sind und genau wissen, worauf es ankommt: Stabilität, Performance und ein reibungsloses Spielerlebnis.</p>
+        <div class="about-values">
+          <div class="value">
+            <div class="value-icon">✓</div>
+            <span>Sauberer, dokumentierter Code</span>
+          </div>
+          <div class="value">
+            <div class="value-icon">✓</div>
+            <span>Persönlicher Support via Discord</span>
+          </div>
+          <div class="value">
+            <div class="value-icon">✓</div>
+            <span>Aktive Weiterentwicklung</span>
+          </div>
+          <div class="value">
+            <div class="value-icon">✓</div>
+            <span>Faire Preise, kein Abo-Zwang</span>
+          </div>
+        </div>
+        <a href="https://store.varixcode.com" target="_blank" class="btn btn-primary">Shop besuchen</a>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-card-header">
+            <div class="about-avatar">VC</div>
+            <div>
+              <div class="about-name">VarixCode Team</div>
+              <div class="about-role">FiveM Developers</div>
+            </div>
+          </div>
+          <div class="about-stats-grid">
+            <div class="about-stat">
+              <span class="about-stat-num">50+</span>
+              <span class="about-stat-label">Scripts</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">1K+</span>
+              <span class="about-stat-label">Kunden</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">5★</span>
+              <span class="about-stat-label">Bewertung</span>
+            </div>
+            <div class="about-stat">
+              <span class="about-stat-num">2+</span>
+              <span class="about-stat-label">Jahre</span>
+            </div>
+          </div>
+          <div class="about-tech">
+            <span class="tech-tag">Lua</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">HTML/CSS</span>
+            <span class="tech-tag">MySQL</span>
+            <span class="tech-tag">ESX</span>
+            <span class="tech-tag">QBCore</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title">Häufige Fragen</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            Für welche Frameworks sind die Scripts kompatibel?
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Die meisten unserer Scripts unterstützen sowohl <strong>ESX</strong> als auch <strong>QBCore</strong>. Die kompatiblen Frameworks sind auf der jeweiligen Produktseite im Shop angegeben.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Wie erhalte ich meine Scripts nach dem Kauf?
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Du erhältst sofort nach dem Kauf einen Download-Link per E-Mail. Außerdem stehen deine Scripts dauerhaft in deinem Tebex-Konto zur Verfügung.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Bietet ihr Installationshilfe an?
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Ja! Jedes Script wird mit einer detaillierten Installationsanleitung geliefert. Bei Problemen helfen wir dir gerne über unseren Discord-Support weiter.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Werden die Scripts regelmäßig aktualisiert?
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Absolut. Wir halten alle unsere Scripts aktuell und passen sie bei FiveM-Updates, Framework-Änderungen oder auf Nutzerfeedback hin an. Updates sind immer kostenlos.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            Gibt es Rabatte bei mehreren Käufen?
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Schau dir unsere Bundles im Shop an! Dort findest du vorteilhafte Pakete, bei denen du mehrere Scripts günstiger zusammen kaufen kannst.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">
+          <span class="logo-bracket">[</span>Varix<span class="logo-accent">Code</span><span class="logo-bracket">]</span>
+        </a>
+        <p>Premium FiveM Scripts für anspruchsvolle Server-Betreiber.</p>
+        <div class="footer-socials">
+          <a href="https://store.varixcode.com" target="_blank" aria-label="Shop" title="Shop">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </a>
+          <a href="#" aria-label="Discord" title="Discord">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057.102 18.08.114 18.1.136 18.11a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="https://store.varixcode.com" target="_blank">Alle Scripts</a></li>
+            <li><a href="https://store.varixcode.com" target="_blank">Bundles</a></li>
+            <li><a href="https://store.varixcode.com" target="_blank">Neu erschienen</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">Dokumentation</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Rechtliches</h4>
+          <ul>
+            <li><a href="#">Impressum</a></li>
+            <li><a href="#">Datenschutz</a></li>
+            <li><a href="#">AGB</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2024 VarixCode. Alle Rechte vorbehalten. Nicht offiziell mit FiveM oder Rockstar Games verbunden.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
